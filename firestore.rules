@@ -1,0 +1,52 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Regla para la colección de usuarios
+    match /users/{userId} {
+      // Permitir lectura si el usuario está autenticado
+      allow read: if request.auth != null;
+      
+      // Permitir escritura solo si el usuario está autenticado y es el dueño del documento
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Regla para otras colecciones (ejemplo: posts, comentarios, etc.)
+    match /{collection}/{document=**} {
+      // Permitir lectura a usuarios autenticados
+      allow read: if request.auth != null;
+      
+      // Permitir escritura solo a usuarios autenticados
+      allow write: if request.auth != null;
+    }
+    
+    // NOTA: Estas son reglas básicas de seguridad.
+    // Deberías personalizarlas según tus necesidades específicas.
+    // Por ejemplo, para una colección de posts:
+    //
+    // match /posts/{postId} {
+    //   allow read: if request.auth != null;
+    //   allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+    //   allow update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    // }
+  }
+}
+
+
+
+rules_version = '2';
+
+service cloud.firestore {
+
+  match /databases/{database}/documents {
+
+    match /{document=**} {
+
+      allow read, write: if false;
+
+    }
+
+  }
+}
+

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Firebase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-circle">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                        class="bi bi-fire" viewBox="0 0 16 16">
+                        <path
+                            d="M8 16c3.314 0 6-2 6-5.5 0-1.5-.5-4-2.5-6 .25 1.5-1.25 2-1.25 2C11 4 9 .5 6 0c.357 2 .5 4-2 6-1.25 1-2 2.729-2 4.5C2 14 4.686 16 8 16m0-1c-1.657 0-3-1-3-2.75 0-.75.25-2 1.25-3C6.125 10 7 10.5 7 10.5c-.375-1.25.5-3.25 2-3.5-.179 1-.25 2 1 3 .625.5 1 1.364 1 2.25C11 14 9.657 15 8 15" />
+                    </svg>
+                </div>
+                <h1>Bienvenido</h1>
+                <p class="subtitle">Inicia sesión para continuar</p>
+            </div>
+
+            <div class="login-body">
+                <div class="auth-section">
+                    <h2 class="section-title">Accede con Google</h2>
+                    <p class="section-description">Usa tu cuenta personal o corporativa de Google para iniciar sesión de forma segura.</p>
+                    <button id="googleSignInBtn" class="google-btn">
+                        <svg class="google-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="24px"
+                            height="24px">
+                            <path fill="#FFC107"
+                                d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z" />
+                            <path fill="#FF3D00"
+                                d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z" />
+                            <path fill="#4CAF50"
+                                d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z" />
+                            <path fill="#1976D2"
+                                d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z" />
+                        </svg>
+                        <span>Iniciar sesión con Google</span>
+                    </button>
+                </div>
+
+                <div class="auth-section mt-4">
+                    <h2 class="section-title">Accede con GitHub</h2>
+                    <p class="section-description">Conecta con tu cuenta de GitHub para acceder con un solo clic.</p>
+                    <button id="githubSignInBtn" class="btn btn-dark w-100">Iniciar sesión con GitHub</button>
+                </div>
+
+                <div class="auth-section mt-4">
+                    <h2 class="section-title">Accede con Yahoo</h2>
+                    <p class="section-description">Usa tu cuenta de Yahoo para iniciar sesión de forma segura.</p>
+                    <button id="yahooSignInBtn" class="btn btn-secondary w-100">Iniciar sesión con Yahoo</button>
+                </div>
+
+                <div class="auth-section mt-4">
+                    <h2 class="section-title">O con correo y contraseña</h2>
+                    <p class="section-description">Crea una cuenta nueva o inicia sesión con tu correo electrónico.</p>
+
+                    <button id="toggleEmailFormBtn" class="btn btn-outline-primary w-100 mb-3">Iniciar sesión con correo</button>
+
+                    <div id="emailFormContainer" style="display: none;">
+                        <form id="emailAuthForm" class="email-auth-form">
+                            <div class="mb-3">
+                                <label for="emailInput" class="form-label">Correo electrónico</label>
+                                <input type="email" class="form-control" id="emailInput" placeholder="correo@ejemplo.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="passwordInput" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="passwordInput" placeholder="********" required>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <button type="submit" id="emailSignInBtn" class="btn btn-primary w-50 me-2">Iniciar sesión</button>
+                                <button type="button" id="emailSignUpBtn" class="btn btn-outline-secondary w-50 ms-2">Registrarse</button>
+                            </div>
+                            <button type="button" id="resetPasswordBtn" class="btn btn-link p-0">¿Olvidaste tu contraseña?</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+            </div>
+
+            <div class="login-footer">
+                <p>Al continuar, aceptas nuestros términos y condiciones</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="auth.js"></script>
+</body>
+
+</html>
